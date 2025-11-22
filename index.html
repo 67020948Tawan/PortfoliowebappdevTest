@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — Your Name</title>
+
+  <!--
+    Font: ใช้ Google Fonts (Poppins) -- เปลี่ยนได้ถ้าต้องการ
+  -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* ==========================
+     Root variables - ปรับสีและตัวแปรได้ที่นี่
+     ========================== */
+  :root{
+    /* **เปลี่ยนเป็นสีเน้น (Accent Color) ที่คุณต้องการ** */
+    --accent: #2563eb; /* ตัวอย่าง: สีน้ำเงินกรมท่า */
+
+    --bg: #ffffff;            /* พื้นหลัง (Light mode) */
+    --surface: #f8fafc;       /* พื้นการ์ด / บล็อก */
+    --text: #0f172a;          /* สีตัวอักษรหลัก */
+    --muted: #6b7280;         /* สีตัวอักษรรอง */
+
+    --radius: 14px;           /* ความโค้งมุมของการ์ด */
+    --shadow: 0 6px 18px rgba(12, 14, 20, 0.06);
+    --glass: rgba(255,255,255,0.6);
+  }
+
+  /* Dark mode variables - ปรับธีมมืดได้ที่นี่ */
+  :root.dark{
+    --accent: #60a5fa;       /* Accent ใน Dark mode (ตัวอย่าง) */
+    --bg: #0b1220;           /* พื้นหลัง (Dark mode) */
+    --surface: rgba(255,255,255,0.04);
+    --text: #e6eef8;
+    --muted: #98a0b3;
+    --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding:32px; /* เว้นระยะรอบนอก */
+  }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 360px 1fr; /* ซ้ายเป็นการ์ดโปรไฟล์ ขวาเป็นเนื้อหา */
+    gap:28px;
+  }
+
+
+  @media (max-width:880px){
+    .wrap{grid-template-columns:1fr;padding:18px}
+  }
+
+  .profile-card{
+    background:linear-gradient(180deg,var(--surface),transparent 60%);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  /* Avatar */
+  .avatar{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .avatar img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid rgba(255,255,255,0.9);
+    box-shadow:0 8px 20px rgba(16,24,40,0.12);
+  }
+
+  .name{font-size:1.25rem;font-weight:700;margin:8px 0 0;text-align:center}
+  .role{font-size:0.95rem;color:var(--muted);text-align:center}
+
+
+  .tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .tag{background:var(--glass);padding:6px 10px;border-radius:999px;font-size:0.85rem;color:var(--muted)}
+
+  .contacts{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  .contact-row{display:flex;align-items:center;gap:10px;font-size:0.95rem}
+  .contact-row a{color:var(--text);text-decoration:none}
+  .socials{display:flex;gap:10px}
+  .socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--glass);text-decoration:none}
+
+  .main{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .section{
+    background:var(--surface);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+  .section h3{margin:0 0 10px;font-size:1.05rem}
+  .section p{margin:0;color:var(--muted)}
+
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{padding:8px 10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));font-size:0.9rem}
+
+  .exp{display:grid;gap:10px}
+  .exp-item{display:flex;flex-direction:column;padding:12px;border-radius:10px;background:var(--glass)}
+  .exp-item small{color:var(--muted)}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600
+  }
+  .btn-accent{background:var(--accent);color:white}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+  .top-right{
+    position:fixed;right:18px;top:18px;z-index:60;display:flex;gap:8px;align-items:center
+  }
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+
+
+  <div class="top-right">
+    <button id="dmToggle" class="btn btn-ghost" aria-pressed="false">
+
+      <span id="dmLabel">Toggle dark</span>
+    </button>
+  </div>
+
+  <main class="wrap">
+
+    <aside class="profile-card reveal" id="profileCard">
+
+      <div class="avatar">
+        <img id="avatarImg" src="img/avatarImg.png" alt="Avatar">
+      </div>
+
+     
+      <div>
+    
+        <div class="name">ตะวัน ประสมการ</div>
+
+        <div class="role">programmer • UP</div>
+      </div>
+
+      <div class="tags">
+        <div class="tag">UP</div>
+        <div class="tag">2 yrs</div>
+        <div class="tag">Open to work</div>
+      </div>
+
+      <div class="contacts">
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M3 8.5L12 13l9-4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 6H3v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <a href="mailto:67020948@up.ac.th">67020948@up.ac.th</a>
+        </div>
+
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <a href="#" target="_blank">Myportfolio.com</a>
+        </div>
+
+        <div class="socials">
+          <a href="#" aria-label="Twitter">T</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">GH</a>
+        </div>
+      </div>
+
+    </aside>
+
+
+    <section class="main">
+
+      <article class="section reveal" id="about">
+        <h3>About</h3>
+        <p>
+          นักเขียนโปรแกรมที่กำลังศึกษาอยู่ในมหาวิทยาลัยพะเยา อยู่ในปีที่2
+        </p>
+      </article>
+
+      <article class="section reveal">
+        <h3>Skills</h3>
+        <div class="skills">
+
+          <div class="skill">Python</div>
+          <div class="skill">HTML</div>
+          <div class="skill">Figma</div>
+          <div class="skill">AI</div>
+        </div>
+      </article>
+
+      <article class="section reveal">
+        <h3>Experience</h3>
+        <div class="exp">
+
+          <div class="exp-item">
+            <strong>เคยศึกษาที่วิยาลัยเทคนิค พระนครศรีอยุธยา</strong>
+            <small>2021 - 2024</small>
+            <p>เรียนด้าน เทคโนโลยีสารสนเทศ 3 ปี ก่อนมาเรียนมหาลัย </p>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="section reveal">
+        <h3>Contact</h3>
+        <p>สนใจร่วมงานหรือพูดคุยเกี่ยวกับโปรเจกต์ ติดต่อได้เลย</p>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-accent" href="#" download>Download CV</a>
+          <a class="btn" href="mailto:you@example.com">Email me</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+  /* ==========================
+     JavaScript: Dark mode toggle + small reveal on scroll
+     คำอธิบาย: ฟังก์ชันด้านล่างทำ 2 อย่างหลัก
+      1) สลับธีมมืด/สว่าง และจำค่าด้วย localStorage
+      2) ใช้ IntersectionObserver เพื่อเปิดใช้งานคลาส .visible
+     ========================== */
+
+  (function(){
+    // DOM element references
+    const root = document.documentElement; // <html> element
+    const toggle = document.getElementById('dmToggle');
+    const label = document.getElementById('dmLabel');
+
+    const saved = localStorage.getItem('pref-theme');
+    if(saved === 'dark'){
+      root.classList.add('dark');
+      toggle.setAttribute('aria-pressed','true');
+      label.textContent = 'Dark';
+    } else {
+      // default light
+      root.classList.remove('dark');
+      toggle.setAttribute('aria-pressed','false');
+      label.textContent = 'Light';
+    }
+
+    // ฟังก์ชันสลับโหมด
+    function toggleTheme(){
+      const isDark = root.classList.toggle('dark');
+      // อัพเดตป้ายและเก็บค่าใน localStorage
+      toggle.setAttribute('aria-pressed', String(isDark));
+      label.textContent = isDark ? 'Dark' : 'Light';
+      localStorage.setItem('pref-theme', isDark ? 'dark' : 'light');
+    }
+
+    toggle.addEventListener('click', toggleTheme);
+
+    // ------------------ Reveal on scroll ------------------
+    // ใช้ IntersectionObserver เพื่อเพิ่มคลาส .visible เมื่อองค์ประกอบเข้ามาใน viewport
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target); // observe แค่ครั้งเดียว
+        }
+      });
+    },{threshold:0.12});
+
+
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    const avatar = document.getElementById('avatarImg');
+    avatar.addEventListener('click', ()=>{
+      const url = prompt('วาง URL รูปภาพที่ต้องการ:');
+      if(url) avatar.src = url;
+    });
+
+  })();
+
+  </script>
+</body>
+</html>
